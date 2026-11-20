@@ -1,0 +1,23 @@
+{
+  "version": "0.1.3",
+  "description": "Local encrypted vault for notes and passwords.",
+  "homepage": "https://gk3-apps.com",
+  "license": "Proprietary",
+  "notes": [
+    "The vault is kept in the \"data\" folder of this package in the Scoop persist directory. It stays when the app is updated or uninstalled; \"scoop uninstall --purge\" deletes it."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://gk3-apps.com/downloads/v0.1.3/GK3-Safe-Entries-0.1.3-windows-x64-portable.zip",
+      "hash": "8038ef671f3cafd646822454248a004638e1eedc82b99d0b857a62a0cf076482",
+      "extract_dir": "GK3-Safe-Entries-0.1.3"
+    }
+  },
+  "persist": "data",
+  "shortcuts": [
+    [
+      "safe_entries.exe",
+      "GK3 Safe Entries"
+    ]
+  ]
+}
