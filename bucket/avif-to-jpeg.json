@@ -1,0 +1,50 @@
+{
+  "version": "0.1.3",
+  "description": "Converts AVIF images to JPEG or PNG. Works offline.",
+  "homepage": "https://gk3-apps.com/en/apps/avif-to-jpeg/",
+  "license": "Proprietary",
+  "notes": [
+    "This is the portable copy: it writes nothing outside its folder. To add \"Convert to JPG/PNG\" to the Explorer menu of .avif files, use the button in the app window or run: avif_to_jpeg.exe --install-menu",
+    "If the menu item was added, \"scoop update\" points it at the new version and \"scoop uninstall\" removes it."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://gk3-apps.com/downloads/avif-to-jpeg/v0.1.3/AVIF-to-JPEG-0.1.3-windows-x64-portable.zip",
+      "hash": "1c10c17939e03971b36016efc4488c3abd1e75173996d32f7a176fd24d36cc8c",
+      "extract_dir": "AVIF-to-JPEG-0.1.3"
+    }
+  },
+  "shortcuts": [
+    [
+      "avif_to_jpeg.exe",
+      "AVIF to JPEG"
+    ]
+  ],
+  "post_install": [
+    "& reg.exe query 'HKCU\\Software\\Classes\\SystemFileAssociations\\.avif\\shell\\AvifToJpeg' *> $null",
+    "if ($LASTEXITCODE -eq 0) {",
+    "    Start-Process -FilePath \"$dir\\avif_to_jpeg.exe\" -ArgumentList '--install-menu' -Wait",
+    "}"
+  ],
+  "pre_uninstall": [
+    "if ($cmd -eq 'uninstall') {",
+    "    Start-Process -FilePath \"$dir\\avif_to_jpeg.exe\" -ArgumentList '--remove-menu' -Wait",
+    "}"
+  ],
+  "checkver": {
+    "url": "https://gk3-apps.com/downloads/avif-to-jpeg/latest.json",
+    "jsonpath": "$.version"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://gk3-apps.com/downloads/avif-to-jpeg/v$version/AVIF-to-JPEG-$version-windows-x64-portable.zip",
+        "extract_dir": "AVIF-to-JPEG-$version"
+      }
+    },
+    "hash": {
+      "url": "https://gk3-apps.com/downloads/avif-to-jpeg/v$version/SHA256SUMS",
+      "regex": "$sha256\\s+\\*?$basename"
+    }
+  }
+}
